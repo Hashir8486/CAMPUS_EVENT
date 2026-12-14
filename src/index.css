@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-paper: #F4EFE6;
+    --bg-card: #EAE3D2;
+    --bg-elevated: #FAF7F0;
+    --text-ink: #121110;
+    --text-muted: #524D45;
+    --color-vermilion: #D93200;
+    --color-vermilion-hover: #B82900;
+    --color-forest: #24523E;
+    --color-highlight: #F2D600;
+    --border-color: #121110;
+    --grain-opacity: 0.045;
+  }
+
+  .dark {
+    --bg-paper: #11100E;
+    --bg-card: #1B1916;
+    --bg-elevated: #24211D;
+    --text-ink: #F2ECE1;
+    --text-muted: #A39B8F;
+    --color-vermilion: #FF5526;
+    --color-vermilion-hover: #FF6E47;
+    --color-forest: #4EA87E;
+    --color-highlight: #F2D600;
+    --border-color: #F2ECE1;
+    --grain-opacity: 0.06;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Accessible visible focus indicator */
+  *:focus-visible {
+    outline: 3px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-paper);
+  border-left: 2px solid var(--border-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-ink);
+  border: 2px solid var(--bg-paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-vermilion);
+}
+
+/* Text Selection */
+::selection {
+  background-color: var(--color-vermilion);
+  color: #FFFFFF;
+}
+
+/* Subtle tactile paper grain overlay */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Hard Offset Brutalist / Print Shadows */
+.shadow-hard-xs {
+  box-shadow: 2px 2px 0px 0px var(--border-color);
+}
+.shadow-hard-sm {
+  box-shadow: 3px 3px 0px 0px var(--border-color);
+}
+.shadow-hard {
+  box-shadow: 4px 4px 0px 0px var(--border-color);
+}
+.shadow-hard-lg {
+  box-shadow: 6px 6px 0px 0px var(--border-color);
+}
+.shadow-hard-xl {
+  box-shadow: 8px 8px 0px 0px var(--border-color);
+}
+
+/* Mechanical Press Push Button */
+.btn-press {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, color 0.14s ease;
+}
+.btn-press:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--border-color);
+}
+.btn-press:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px var(--border-color);
+}
+
+/* Ticket Stub Perforation Notches */
+.ticket-stub-cut {
+  position: relative;
+}
+.ticket-stub-cut::before,
+.ticket-stub-cut::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  background-color: var(--bg-paper);
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.ticket-stub-cut::before {
+  left: -13px;
+}
+.ticket-stub-cut::after {
+  right: -13px;
+}
+
+/* Editorial Ruled Grid Background */
+.bg-print-grid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(18, 17, 16, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 17, 16, 0.06) 1px, transparent 1px);
+}
+.dark .bg-print-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 236, 225, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 236, 225, 0.05) 1px, transparent 1px);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom desktop cursor only on fine pointer devices */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
